@@ -2,6 +2,13 @@
 
 Proyecto académico de Ternium. El modelo térmico anterior `difusiondecalor_R1.py` se conserva **sin cambios**.
 
+## R3 · Preparación del predictor de recocido
+
+1. Ejecuta `notebooks/r3/01_Caracterizacion_Fisica.ipynb` en una carpeta local que contenga el Excel R3 autorizado.
+2. Ejecuta `notebooks/r3/02_EDA_PCA.ipynb` en la misma carpeta. Utiliza el CSV de cargas del paso 01 y congela los bloques cronológicos, las entradas y el PCA.
+
+Instala las dependencias de `requirements.txt`. Para trabajar con un kernel cuyo directorio coincide con el del notebook, usa copias de los notebooks dentro de la carpeta autorizada. Consulta [el contrato de datos](docs/r3_datos.md) para identificar los insumos.
+
 ## Estado del proyecto
 - **Etapa 1 (en revisión):** depuración conservadora de aceros CS, correlaciones, PCA y regresión múltiple.
 - **Etapa 2 (pendiente):** auditoría independiente de resultados de regresión.

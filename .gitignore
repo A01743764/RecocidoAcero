@@ -14,3 +14,7 @@ __pycache__/
 .venv/
 .env
 .DS_Store
+
+# Salidas locales con datos o resultados de R3
+02_Preparacion_PGML.json
+03_Resultados_PGML/
