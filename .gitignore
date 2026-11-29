@@ -19,3 +19,4 @@ __pycache__/
 02_Preparacion_PGML.json
 03_Resultados_PGML/
 04_Resultados_Robustez/
+05_Resultados_Optimizacion/

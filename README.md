@@ -10,6 +10,10 @@ Proyecto académico de Ternium. El modelo térmico anterior `difusiondecalor_R1.
 
 4. Copia `src/robustez_r3.py` junto a `notebooks/r3/04_Validacion_Robustez.ipynb` en la carpeta autorizada. Ejecuta el notebook 04 con los insumos anteriores, el notebook 01 y `03_Resultados_PGML/predictor.joblib` y `03_Resultados_PGML/03_Modelo_PGML.json`. Carga únicamente notebooks y modelos de origen confiable.
 
+5. Copia `src/optimizacion_r3.py` y ejecuta `notebooks/r3/05_Optimizacion.ipynb` en la misma carpeta autorizada. Conserva los módulos y archivos de 01–03. Del notebook 04 necesita `04_Validacion_Robustez.json`, `candidatos_factibles.csv` y `bootstrap_dias.npz` en `04_Resultados_Robustez/`.
+
+El notebook 05 reproduce los intercambios de 04 y compara búsqueda local de mejor mejora con una referencia de un pase. Parte de la misma composición en ambos escenarios. B exige masa máxima en la base solo para las dos cargas resultantes de cada movimiento. Los resultados quedan localmente en `05_Resultados_Optimizacion/` con estados, historial, auditorías, predicciones, bootstrap, gráficas y síntesis. Para regenerar el HTML después de guardar el notebook ejecutado, usa `jupyter nbconvert --to html 05_Optimizacion.ipynb`.
+
 El notebook 04 enumera intercambios uno a uno y recalcula las composiciones con las funciones geométricas de 01. Separa los filtros de factibilidad, los cinco vecinos históricos y la estabilidad del ahorro predicho con bootstrap de días de entrenamiento. Escribe las tablas, las gráficas, la síntesis y los remuestreos en `04_Resultados_Robustez/`. Para exportar el HTML después de guardar el notebook ejecutado, usa `jupyter nbconvert --to html 04_Validacion_Robustez.ipynb`.
 
 El notebook 03 crea `03_Resultados_PGML/` con el predictor, la configuración de inferencia, métricas, predicciones y residuos por carga, importancia por permutación y cinco figuras. La síntesis para informe se guarda en la misma carpeta. Para regenerar un HTML después de guardar el notebook con salidas, usa `jupyter nbconvert --to html 03_PGML.ipynb`.
