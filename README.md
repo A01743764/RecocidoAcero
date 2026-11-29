@@ -8,6 +8,10 @@ Proyecto académico de Ternium. El modelo térmico anterior `difusiondecalor_R1.
 2. Ejecuta `notebooks/r3/02_EDA_PCA.ipynb` en la misma carpeta. Utiliza el CSV de cargas del paso 01 y congela los bloques cronológicos, las entradas y el PCA.
 3. Copia `src/pgml_r3.py` a la carpeta autorizada junto a `notebooks/r3/03_PGML.ipynb` y ejecuta el notebook 03. Lee `01_Cargas_PGML.csv`, `01_Rollos_Fisicos.csv` y `02_Preparacion_PGML.json`. Compara la mediana, Ridge, Random Forest y XGBoost en CPU y reserva el bloque cronológico de prueba para el predictor elegido.
 
+4. Copia `src/robustez_r3.py` junto a `notebooks/r3/04_Validacion_Robustez.ipynb` en la carpeta autorizada. Ejecuta el notebook 04 con los insumos anteriores, el notebook 01 y `03_Resultados_PGML/predictor.joblib` y `03_Resultados_PGML/03_Modelo_PGML.json`. Carga únicamente notebooks y modelos de origen confiable.
+
+El notebook 04 enumera intercambios uno a uno y recalcula las composiciones con las funciones geométricas de 01. Separa los filtros de factibilidad, los cinco vecinos históricos y la estabilidad del ahorro predicho con bootstrap de días de entrenamiento. Escribe las tablas, las gráficas, la síntesis y los remuestreos en `04_Resultados_Robustez/`. Para exportar el HTML después de guardar el notebook ejecutado, usa `jupyter nbconvert --to html 04_Validacion_Robustez.ipynb`.
+
 El notebook 03 crea `03_Resultados_PGML/` con el predictor, la configuración de inferencia, métricas, predicciones y residuos por carga, importancia por permutación y cinco figuras. La síntesis para informe se guarda en la misma carpeta. Para regenerar un HTML después de guardar el notebook con salidas, usa `jupyter nbconvert --to html 03_PGML.ipynb`.
 
 Para evaluar una propuesta, aplica `caracterizar_rollos` y `agregar_cargas` del notebook 01. Carga el artefacto local de origen confiable con `joblib.load("03_Resultados_PGML/predictor.joblib")` y llama a `predecir_cargas(artefacto, descriptores)` de `pgml_r3.py`. La función utiliza las columnas de `agregar_cargas` y devuelve tiempos en horas. El JSON del modelo documenta las versiones verificadas del entorno.
